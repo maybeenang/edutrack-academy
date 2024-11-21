@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Type"
+          content="text/html; charset=utf-8" />
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+    <title>Rekapan Absen</title>
+    <style>
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table>thead>tr>th {
+            padding: 4px;
+            text-align: center;
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+
+        .table>tbody>tr>td {
+            padding: 4px;
+            text-align: left;
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div style="margin-bottom: 50px">
+        <div style="width: 100px; height: 100px; float: left;">
+            <img src="{{ public_path('logo.png') }}"
+                 alt="logo"
+                 width="100">
+        </div>
+        <h2 style="">Rekap Absensi Siswa</h2>
+    </div>
+
+    <table style="width: 100%; margin-bottom: 20px;">
+        <tr>
+            <td>
+                Kelas
+            </td>
+            <td>
+                : {{ $classRoomName }}
+            </td>
+            <td>
+                Mata Pelajaran
+            </td>
+            <td>
+                : {{ $subjectName }}
+            </td>
+        </tr>
+        <tr>
+            <td>
+                Tahun Ajaran
+            </td>
+            <td>
+                : {{ $tahunAjaranName }}
+            </td>
+            <td>
+                Tentor
+            </td>
+            <td>
+                : {{ $pertemuan->materi->subject?->teacher->user->name ?? '-' }}
+            </td>
+        </tr>
+        <tr>
+            <td>
+                Tanggal
+            </td>
+            <td>
+                : {{ $pertemuan->tanggal->isoFormat('DD-MM-Y') }}
+            </td>
+            <td>
+                Materi
+            </td>
+            <td>
+                : {{ $pertemuan->materi->name }}
+            </td>
+        </tr>
+    </table>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Tanggal</th>
+                <th>Waktu Masuk</th>
+                <th>Materi</th>
+                <th>Nama</th>
+                <th>Waktu Kehadiran</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+
+            @forelse ($pertemuanStudents as $pertemuanStudent)
+                <tr>
+                    <td>{{ $pertemuanStudent?->pertemuan?->tanggal->isoFormat('D-MM-Y') }}</td>
+                    <td>{{ $pertemuanStudent?->pertemuan?->waktu_mulai }}</td>
+                    <td>{{ $pertemuanStudent?->pertemuan?->materi?->name }}</td>
+                    <td>{{ $pertemuanStudent?->student?->user?->name }}</td>
+                    <td>{{ $pertemuanStudent?->jam_masuk ?? '-' }}</td>
+                    <td>{{ $pertemuanStudent?->pertemuanStatus?->name ?? '-' }}</td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="6">Tidak ada data</td>
+                </tr>
+            @endforelse
+
+        </tbody>
+    </table>
+    <br>
+</body>
+
+</html>
+
