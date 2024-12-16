@@ -29,8 +29,19 @@ class EditNilaiSiswaModal extends ModalComponent
                 ->first();
 
             if ($studentIndikator) {
+                // cek nilai apakah lebih dari 100 atau kurang dari 0
+                //
+                $newNilai = $nilai;
+                if ($newNilai > 100) {
+                    $newNilai = 100;
+                }
+
+                if ($newNilai < 0) {
+                    $newNilai = 0;
+                }
+
                 $studentIndikator->update([
-                    'nilai' => $nilai > 100 ? 100 : $nilai,
+                    'nilai' => $newNilai
                 ]);
 
                 $studentIndikator->save();
