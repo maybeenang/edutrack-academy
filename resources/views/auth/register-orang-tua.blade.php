@@ -22,12 +22,15 @@
             <x-input-error :messages="$errors->get('email')"
                            class="-mt-2" />
 
-            <x-text-input class="form-input border-none rounded-md w-full"
-                          name="student_email"
-                          :value="old('student_email')"
-                          type="email"
-                          placeholder="Email Siswa" />
-            <x-input-error :messages="$errors->get('student_email')"
+            <select name="nama_siswa"
+                    id="nama_siswa"
+                    class="form-input border-none rounded-md w-full">
+                <option value="">Pilih Siswa</option>
+                @foreach ($siswas as $item)
+                    <option value="{{ $item->id }}"> {{ $item->name }}</option>
+                @endforeach
+            </select>
+            <x-input-error :messages="$errors->get('nama_siswa')"
                            class="-mt-2" />
 
             <x-text-input class="form-input border-none rounded-md w-full"
@@ -67,4 +70,3 @@
     </form>
 
 </x-guest-layout>
-

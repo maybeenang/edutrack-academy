@@ -47,7 +47,7 @@ class MakeUserInformation
     public function createOrangTua(EventsRegistered $event): void
     {
         $user = User::find($event->user->id);
-        $studentId = User::where('email', $event->input['student_email'])->first()->id;
+        $studentId = User::where('id', $event->input['nama_siswa'])->first()->id;
         $parent = $user->studentParent()->create(
             [
                 'hubungan' => $event->input['hubungan'],

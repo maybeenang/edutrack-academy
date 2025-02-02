@@ -34,7 +34,9 @@ class RegisteredUserController extends Controller
 
     public function createOrangTua(): View
     {
-        return view('auth.register-orang-tua');
+        $siswas = User::role(Role::SISWA)->get();
+
+        return view('auth.register-orang-tua', compact('siswas'));
     }
 
     public function assignRole($user, $prevUrl)
@@ -75,17 +77,15 @@ class RegisteredUserController extends Controller
         // condition for orang tua
         if ($prevUrl === 'orang-tua') {
             $request->validate([
-                'student_email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'exists:users,email'],
                 'hubungan' => ['required', 'string', 'max:255'],
+                'nama_siswa' => ['required'],
             ]);
 
-            // check if student email is already registered as student and if role is student then throw error
-            $student = User::where('email', $request->student_email)->first();
-            if (!$student->hasRole(Role::SISWA)) {
-                return back()->withErrors(['student_email' => 'Email siswa tidak valid']);
-            }
+            $siswa = User::find($request->nama_siswa);
 
-            unset($student);
+            if (!$siswa) {
+                return back()->with('error', 'Siswa tidak ditemukan');
+            }
         }
 
         // condition for guru
