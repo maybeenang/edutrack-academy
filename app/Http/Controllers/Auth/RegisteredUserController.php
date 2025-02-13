@@ -6,6 +6,7 @@ use App\Enums\Role;
 use App\Events\RegisteredUser;
 use App\Http\Controllers\Controller;
 use App\Models\Cabang;
+use App\Models\ClassRoom;
 use App\Models\User;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Http\RedirectResponse;
@@ -35,8 +36,24 @@ class RegisteredUserController extends Controller
     public function createOrangTua(): View
     {
         $siswas = User::role(Role::SISWA)->get();
+        $kelas = ClassRoom::all()->pluck('namaLengkap', 'id');
 
-        return view('auth.register-orang-tua', compact('siswas'));
+        return view('auth.register-orang-tua', compact('siswas', 'kelas'));
+    }
+
+    public function siswas($kelas)
+    {
+        $siswas = ClassRoom::find($kelas)->students;
+
+        $siswas = $siswas->map(function ($siswa) {
+            return [
+                'id' => $siswa?->user?->id,
+                'name' => $siswa?->user?->name,
+            ];
+        });
+
+
+        return response()->json($siswas);
     }
 
     public function assignRole($user, $prevUrl)

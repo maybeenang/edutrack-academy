@@ -9,6 +9,12 @@
 
             <h1 class="font-bold text-center text-2xl mb-5">Register Orang Tua</h1>
 
+            @if (session('error'))
+                <div class="bg-red-500 text-white p-2 rounded-md">
+                    {{ session('error') }}
+                </div>
+            @endif
+
             <x-text-input class="form-input border-none rounded-md w-full"
                           :value="old('name')"
                           name="name" />
@@ -22,14 +28,73 @@
             <x-input-error :messages="$errors->get('email')"
                            class="-mt-2" />
 
-            <select name="nama_siswa"
-                    id="nama_siswa"
-                    class="form-input border-none rounded-md w-full">
-                <option value="">Pilih Siswa</option>
-                @foreach ($siswas as $item)
-                    <option value="{{ $item->id }}"> {{ $item->name }}</option>
-                @endforeach
-            </select>
+            <div class="flex flex-col -mb-2">
+                <select id="kelasSsiswa">
+                    <option value="">
+                        Pilih Kelas Siswa
+                    </option>
+
+                    @foreach ($kelas as $key => $item)
+                        <option value="{{ $key }}">
+                            {{ $item }}
+                        </option>
+                    @endforeach
+                </select>
+
+                <select name="nama_siswa"
+                        id="nama_siswa"
+                        class="form-input border-none rounded-md w-full">
+                    <option value="">Pilih Siswa</option>
+                    <option value="-">Kelas belum dipilih</option>
+                </select>
+            </div>
+
+            @push('scripts')
+                <script>
+                    $(document).ready(function() {
+                        const fetchSiswa = () => {
+                            const kelas = $('#kelasSsiswa').val();
+                            const url = "{{ route('get-siswa-by-kelas', ':kelas') }}".replace(':kelas', kelas);
+
+                            $.get(url, function(data) {
+                                $('#nama_siswa').empty();
+
+                                if (data.length === 0) {
+                                    $('#nama_siswa').append('<option value="-">Tidak ada siswa</option>');
+
+                                    return;
+                                }
+
+                                $('#nama_siswa').append('<option value="">Pilih Siswa</option>');
+
+
+                                $.each(data, function(index, siswa) {
+                                    $('#nama_siswa').append('<option value="' + siswa?.id + '">' +
+                                        siswa?.name + '</option>');
+                                });
+                            });
+                        }
+
+                        $('#kelasSsiswa').select2({
+                            placeholder: 'Pilih Kelas Siswa',
+                        });
+
+                        $('#nama_siswa').select2();
+
+                        if ($('#kelasSsiswa').val() === '') {
+                            $('#nama_siswa').empty();
+                            $('#nama_siswa').append('<option value="-">Kelas belum dipilih</option>');
+                        } else {
+                            fetchSiswa();
+                        }
+
+                        $('#kelasSsiswa').on('change', function() {
+                            fetchSiswa();
+                        });
+                    });
+                </script>
+            @endpush
+
             <x-input-error :messages="$errors->get('nama_siswa')"
                            class="-mt-2" />
 

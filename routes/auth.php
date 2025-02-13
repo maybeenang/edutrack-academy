@@ -23,6 +23,9 @@ Route::middleware('guest')->group(function () {
     Route::get('register/orang-tua', [RegisteredUserController::class, 'createOrangTua'])
         ->name('register.orang-tua');
 
+    Route::get('siswas/{kelas}', [RegisteredUserController::class, 'siswas'])
+        ->name('get-siswa-by-kelas');
+
     Route::post('register', [RegisteredUserController::class, 'store']);
 
     Route::get('login', [AuthenticatedSessionController::class, 'create'])

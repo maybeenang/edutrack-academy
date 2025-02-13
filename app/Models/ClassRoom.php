@@ -65,4 +65,9 @@ class ClassRoom extends Model
     {
         return $this->subjects->pluck('teacher_id')->unique()->count();
     }
+
+    public function getNamaLengkapAttribute()
+    {
+        return $this->grade->name . ' ' . $this->name . ' ' . $this->cabang->nama . ' (' . $this->tahunAjaran->name . ')';
+    }
 }
