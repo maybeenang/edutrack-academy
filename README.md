@@ -1,4 +1,4 @@
-# urban-octo-adventure
+# EduTrack Academy
 
 A **school management / e-learning platform** built with **Laravel 11 + Livewire 3**, related to the sanedu project: attendance sessions, student progress tracking, student indicators, exports, QR codes, and role based permissions.
 

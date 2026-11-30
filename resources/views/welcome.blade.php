@@ -6,7 +6,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1">
 
-    <title>SANEDU</title>
+    <title>EduTrack</title>
 
     <!-- Fonts -->
     <link rel="preconnect"
@@ -31,17 +31,17 @@
                     <img src="{{ asset('logo.png') }}"
                          alt="logo"
                          class="w-12 h-12" />
-                    <span class="text-xl font-bold">SANEDU</span>
+                    <span class="text-xl font-bold">EduTrack</span>
                 </div>
             </nav>
         </div>
 
         <section class="h-screen flex items-center justify-center">
             <div class="text-center mx-auto max-w-screen-sm">
-                <h1 class="text-9xl font-semibold">SanEdu</h1>
+                <h1 class="text-9xl font-semibold">EduTrack</h1>
                 <div class="max-w-sm mx-auto">
                     <h4 class="">
-                        SANEDU adalah aplikasi pendampingan belajar online pertama yang mengusung konsep
+                        EduTrack adalah aplikasi pendampingan belajar online pertama yang mengusung konsep
                         multiple system dan konseling
                     </h4>
 

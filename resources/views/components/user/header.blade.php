@@ -19,6 +19,6 @@
         </h1>
     @endrole
 
-    <h2 class="text-xl">Selamat datang di Sistem Akademik Sanedu</h2>
+    <h2 class="text-xl">Selamat datang di Sistem Akademik EduTrack</h2>
 </div>
 
