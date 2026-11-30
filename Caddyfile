@@ -1,0 +1,15 @@
+# FrankenPHP Caddyfile production — Laravel
+# Ref: https://frankenphp.dev/docs/laravel/
+{
+	frankenphp
+}
+
+:8000 {
+	root * /app/public
+	encode zstd br gzip
+
+	# Serve static assets directly; PHP through index.php
+	php_server {
+		try_files {path} index.php
+	}
+}
