@@ -12,41 +12,18 @@ services:
     environment:
       - APP_ENV=production
       - APP_DEBUG=false
-    depends_on:
-      mariadb:
-        condition: service_healthy
-      redis:
-        condition: service_started
+      - APP_KEY=${APP_KEY}
+      - DB_CONNECTION=pgsql
+      - DB_HOST=apps-postgres
+      - DB_PORT=5432
+      - DB_DATABASE=sanedu_school_platform
+      - DB_USERNAME=sanedu_school
+      - DB_PASSWORD=sanedu_school
+      - REDIS_HOST=apps-redis
+      - REDIS_PORT=6379
     networks:
-      - sanedu
-
-  mariadb:
-    image: mariadb:11
-    container_name: sanedu-mariadb
-    environment:
-      MARIADB_DATABASE: laravel
-      MARIADB_USER: laravel
-      MARIADB_PASSWORD: secret
-      MARIADB_ROOT_PASSWORD: secret
-    volumes:
-      - mariadb_data:/var/lib/mysql
-    healthcheck:
-      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-    networks:
-      - sanedu
-
-  redis:
-    image: redis:7
-    container_name: sanedu-redis
-    networks:
-      - sanedu
-
-volumes:
-  mariadb_data:
+      - apps_default
 
 networks:
-  sanedu:
-    driver: bridge
+  apps_default:
+    external: true
