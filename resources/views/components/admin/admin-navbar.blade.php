@@ -1,4 +1,4 @@
-<nav class="bg-[#4F709C] p-4 flex justify-between md:justify-end sm:justify-end text-white">
+<nav class="bg-white border-b border-[#e8e0d8] p-4 flex justify-between md:justify-end sm:justify-end text-[#253b3a]">
 
     <button class=" inline-flex items-center p-2 text-sm text-gray-500 rounded-lg hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200 bg-white md:hidden sm:hidden"
             @click="

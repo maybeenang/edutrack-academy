@@ -13,7 +13,8 @@ use App\Livewire\User\Pengaturan;
 
 Route::get('/', DashboardController::class);
 
-Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index']);
+Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index'])
+    ->middleware(['auth', 'role:admin']);
 
 Route::get('/dashboard', function () {
     return view('dashboard');

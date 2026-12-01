@@ -6,7 +6,7 @@
     <meta name="viewport"
           content="width=device-width, initial-scale=1">
 
-    <title>SANEDU</title>
+    <title>EduTrack Academy</title>
 
     <!-- Fonts -->
     <link rel="preconnect"
@@ -28,20 +28,18 @@
             <nav
                  class=" w-full flex justify-between items-center px-5 py-2 rounded-full backdrop-blur-md  shadow-md hover:shadow-lg">
                 <div class="inline-flex items-center gap-2">
-                    <img src="{{ asset('logo.png') }}"
-                         alt="logo"
-                         class="w-12 h-12" />
-                    <span class="text-xl font-bold">SANEDU</span>
+                    <span class="grid place-items-center w-12 h-12 rounded-xl bg-primary-950 text-white font-bold">E</span>
+                    <span class="text-xl font-bold">EduTrack Academy</span>
                 </div>
             </nav>
         </div>
 
         <section class="h-screen flex items-center justify-center">
             <div class="text-center mx-auto max-w-screen-sm">
-                <h1 class="text-9xl font-semibold">SanEdu</h1>
+                <h1 class="text-9xl font-semibold">EduTrack Academy</h1>
                 <div class="max-w-sm mx-auto">
                     <h4 class="">
-                        SANEDU adalah aplikasi pendampingan belajar online pertama yang mengusung konsep
+                        EduTrack Academy adalah aplikasi pendampingan belajar online pertama yang mengusung konsep
                         multiple system dan konseling
                     </h4>
 

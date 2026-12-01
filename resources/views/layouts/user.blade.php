@@ -8,7 +8,7 @@
     <meta name="csrf-token"
           content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Sanedu') }}</title>
+    <title>EduTrack Academy</title>
 
     <!-- Fonts -->
     <link rel="preconnect"
@@ -30,9 +30,9 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
-<body class="font-sans text-gray-900 antialiased bg-zinc-100 ">
+<body class="font-sans text-gray-900 antialiased bg-[#f5f1ec] ">
 
-    <main class="max-w-screen-xl mx-auto min-h-screen bg-white shadow-xl">
+    <main class="max-w-screen-xl mx-auto min-h-screen bg-[#f7f4ef] shadow-[0_8px_40px_rgba(37,59,58,0.08)]">
         {{ $slot }}
     </main>
 

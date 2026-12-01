@@ -32,11 +32,7 @@
 <body>
 
     <div style="margin-bottom: 50px">
-        <div style="width: 100px; height: 100px; float: left;">
-            <img src="{{ public_path('logo.png') }}"
-                 alt="logo"
-                 width="100">
-        </div>
+        <div style="font-family: sans-serif; font-size: 12px; color: #526c5e; font-weight: bold; letter-spacing: 1px;">EDUTRACK ACADEMY</div>
         <h2 style="">Rekap Absensi Siswa</h2>
     </div>
 

@@ -1,5 +1,5 @@
 <div class="px-5 mx-auto h-[250px] bg-cover text-center text-white flex flex-col justify-center items-center"
-     style="background-image: url({{ Vite::asset('resources/images/bg-dashboard.png') }})">
+     style="background: linear-gradient(135deg, #253b3a, #526c5e)">
     <h1 class="font-bold text-2xl">
         Hai
         @auth
@@ -19,6 +19,6 @@
         </h1>
     @endrole
 
-    <h2 class="text-xl">Selamat datang di Sistem Akademik Sanedu</h2>
+    <h2 class="text-xl">Selamat datang di Sistem Akademik EduTrack Academy</h2>
 </div>
 
