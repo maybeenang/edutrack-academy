@@ -8,7 +8,7 @@
     <meta name="csrf-token"
           content="{{ csrf_token() }}">
 
-    <title>{{ config('app.name', 'Sanedu') }}</title>
+    <title>{{ config('app.name', 'EduTrack Academy') }}</title>
 
     <!-- Fonts -->
     <link rel="preconnect"
@@ -31,15 +31,15 @@
 
 </head>
 
-<body class="font-sans text-gray-900 antialiased bg-gray-200">
+<body class="font-sans text-gray-900 antialiased bg-[#f5f1ec]">
 
-    <div class="max-w-screen-2xl mx-auto relative shadow-2xl min-h-screen bg-white"
+    <div class="max-w-screen-2xl mx-auto relative min-h-screen bg-[#f7f4ef]"
          x-data="{ sidebar: false }">
         <x-admin.admin-sidebar />
         <x-admin.admin-sidebar-mobile />
         <main class="sm:ml-64 min-h-full ">
             <x-admin.admin-navbar />
-            <div class="p-4">
+            <div class="p-5 md:p-8">
                 <div class="mb-4">
                     {{ Breadcrumbs::render() }}
                 </div>

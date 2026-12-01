@@ -8,10 +8,10 @@
        x-transition:leave="transition ease-in duration-300"
        x-transition:leave-start="translate-x-0"
        x-transition:leave-end="-translate-x-full">
-    <img src="{{ Vite::asset('resources/images/logo.png') }}"
-         alt="logo"
-         class="w-24 mx-auto my-5 relative"
-         @click="sidebar = !sidebar">
+    <div class="px-6 py-7 flex items-center gap-3 border-b border-white/10">
+    <span class="grid place-items-center h-10 w-10 rounded-xl bg-[#d4a47e] text-[#253b3a] font-bold text-lg">E</span>
+    <span><strong class="block text-sm tracking-wide">EduTrack Academy</strong><small class="text-white/60">Ruang belajar bersama</small></span>
+</div>
     <x-admin.admin-sidebar-container />
 </aside>
 <div class=" bg-gray-800/50 fixed z-[4] w-screen h-screen sm:hidden"

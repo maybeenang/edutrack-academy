@@ -12,7 +12,7 @@
 
 @endphp
 
-<div class="p-5 pb-10 bg-[#D9D9D9] mt-5 rounded-xl w-full flex flex-col items-center md:h-[500px]">
+<div class="p-5 pb-10 bg-white border border-[#e8e0d8] shadow-[0_3px_0_#eae2d9] mt-5 rounded-xl w-full flex flex-col items-center md:h-[500px]">
 
     <div class="text-center">
         <span class="font-bold text-xl">Grafik Jumlah Siswa Aktif</span>
@@ -44,7 +44,7 @@
 
                     },
 
-                    backgroundColor: "#063970",
+                    backgroundColor: "#ad6c4c",
                     responsive: true,
                 },
             });
